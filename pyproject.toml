@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# --tb=short: не выводить аргументы функций в трейсбеке (защита секретов)
+addopts = "-ra --tb=short --strict-markers --alluredir=reports/allure-results --clean-alluredir --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml"
+markers = [
+    "smoke: быстрые критичные проверки",
+    "auth: вход и выход (кроме негативных нужен аккаунт)",
+    "e2e: сквозной сценарий",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
