@@ -56,3 +56,27 @@ jobs:
           name: test-reports
           path: reports/
           retention-days: 14
+      - name: Собрать Allure-отчёт
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        run: |
+          npx --yes allure-commandline@2.32.0 generate reports/allure-results -o site --clean
+          cp reports/report.html site/pytest-report.html
+      - name: Подготовить отчёт для Pages
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  
+  publish-report:
+    needs: ui-tests
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.ui-tests.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

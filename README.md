@@ -3,6 +3,13 @@
 Проверка главной страницы, входа и выхода на https://demowebshop.tricentis.com.
 Python 3.12, Pytest, Selenium 4, Page Object Model, Allure, GitHub Actions.
 
+[![UI tests](https://github.com/innquisition/test_assignment_pm/actions/workflows/ui-tests.yml/badge.svg)](https://github.com/innquisition/test_assignment_pm/actions/workflows/ui-tests.yml)
+
+## Результаты
+- [Allure-отчёт последнего прогона](https://innquisition.github.io/test_assignment_pm/)
+- [Отчёт о тестировании](docs/TEST_REPORT.md): 6 из 6 пройдено (локально, 24.12.2026)
+- [Тест-кейсы, предположения и ограничения](docs/TEST_DOCUMENTATION.md)
+
 ## Структура
 ```
 config/       настройки и секреты из окружения
@@ -50,3 +57,8 @@ HEADLESS=false pytest     # с окном браузера (PowerShell: $env:HEA
 - GitHub маскирует секреты в логах, но не внутри артефактов: не включайте
   `--showlocals`, `--tb=long` и DEBUG-логи Selenium.
 - Локальная защита от случайного коммита: `pip install pre-commit && pre-commit install`.
+
+## Развитие (пока не реализовано)
+- Docker для одинакового окружения.
+- ИИ-агент для разбора упавших тестов по `junit.xml`; правила для агентов в `AGENTS.md`.
+- Параллельный запуск и другие браузеры.
