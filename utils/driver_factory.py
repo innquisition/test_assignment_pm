@@ -21,6 +21,5 @@ def create_driver(headless: bool) -> webdriver.Chrome:
             "profile.password_manager_leak_detection": False,
         },
     )
-    service = webdriver.ChromeService(
-        executable_path=os.getenv("CHROMEDRIVER_PATH"))
+    service = webdriver.ChromeService(executable_path=os.getenv("CHROMEDRIVER_PATH"))
     return webdriver.Chrome(options=options, service=service)
