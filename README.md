@@ -6,8 +6,7 @@ Python 3.12, Pytest, Selenium 4, Page Object Model, Allure, GitHub Actions.
 [![UI tests](https://github.com/innquisition/test_assignment_pm/actions/workflows/ui-tests.yml/badge.svg)](https://github.com/innquisition/test_assignment_pm/actions/workflows/ui-tests.yml)
 
 ## Результаты
-- [Allure-отчёт последнего прогона](https://innquisition.github.io/test_assignment_pm/)
-- [Отчёт о тестировании](docs/TEST_REPORT.md): 6 из 6 пройдено (локально, 24.12.2026)
+- [Отчёт о тестировании](docs/TEST_REPORT.md)
 - [Тест-кейсы, предположения и ограничения](docs/TEST_DOCUMENTATION.md)
 
 ## Структура
