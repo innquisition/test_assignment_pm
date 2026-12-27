@@ -1,0 +1,7 @@
+services:
+  tests:
+    build: .
+    image: ui-tests
+    volumes:
+      - ./.env:/app/.env:ro
+      - ./reports:/app/reports

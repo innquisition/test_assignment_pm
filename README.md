@@ -11,12 +11,13 @@ Python 3.12, Pytest, Selenium 4, Page Object Model, Allure, GitHub Actions.
 
 ## Структура
 ```
-config/       настройки и секреты из окружения
-pages/        page-объекты (components/header.py — общая шапка)
-tests/        тесты и фикстуры
-utils/        создание браузера
-docs/         документация и отчёт
-.github/      пайплайн
+config/           настройки и секреты из окружения
+pages/            page-объекты (components/header.py — общая шапка)
+tests/            тесты и фикстуры
+utils/            создание браузера
+docs/             документация и отчёт
+.github/          пайплайн
+run_tests.command запуск docker на mac через finder
 ```
 
 ## Установка
@@ -50,6 +51,13 @@ HEADLESS=false pytest     # с окном браузера (PowerShell: $env:HEA
 3. Запуск: push в `main`, pull request, ежедневно в 05:00 UTC, вручную (вкладка Actions).
 4. Отчёты лежат в артефакте `test-reports`.
 
+## Запуск в Docker
+Нужны Docker и заполненный `.env`.
+```bash
+docker build -t ui-tests .
+docker run --rm -v "$PWD/.env:/app/.env:ro" -v "$PWD/reports:/app/reports" ui-tests
+```
+
 ## Секреты
 - `.env` в `.gitignore`; в CI используются GitHub Secrets.
 - Значения обёрнуты в `SecretStr`, трейсбеки короткие, email на скриншотах замаскирован.
@@ -58,6 +66,5 @@ HEADLESS=false pytest     # с окном браузера (PowerShell: $env:HEA
 - Локальная защита от случайного коммита: `pip install pre-commit && pre-commit install`.
 
 ## Развитие (пока не реализовано)
-- Docker для одинакового окружения.
 - ИИ-агент для разбора упавших тестов по `junit.xml`; правила для агентов в `AGENTS.md`.
 - Параллельный запуск и другие браузеры.
